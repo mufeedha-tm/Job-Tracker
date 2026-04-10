@@ -86,7 +86,7 @@ export function RegisterPage() {
           label="Full name"
           onBlur={() => validateOneField("name")}
           onChange={(event) => updateValue("name", event.target.value)}
-          placeholder="Aarav Sharma"
+          placeholder="Full Name"
           startIcon={<UserIcon className="h-4 w-4" />}
           value={values.name}
         />
