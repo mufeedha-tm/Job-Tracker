@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/auth-layout";
 import { InputField } from "../components/form-fields";
-import { ArrowRightIcon, LockIcon, MailIcon, ShieldIcon } from "../components/icons";
+import { ArrowRightIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, ShieldIcon } from "../components/icons";
 import { Toast } from "../components/toast";
 import { useAuth } from "../features/auth/auth-context";
 import { type LoginFieldErrors, validateLogin } from "../features/auth/auth-validation";
@@ -22,6 +22,7 @@ export function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({});
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   function updateValue<Key extends keyof LoginValues>(key: Key, value: LoginValues[Key]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -78,6 +79,15 @@ export function LoginPage() {
 
         <InputField
           autoComplete="current-password"
+          endAction={
+            <button
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword((current) => !current)}
+              type="button"
+            >
+              {showPassword ? <EyeOffIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
+            </button>
+          }
           error={fieldErrors.password}
           hint="Use the same credentials you created at signup."
           label="Password"
@@ -85,7 +95,7 @@ export function LoginPage() {
           onChange={(event) => updateValue("password", event.target.value)}
           placeholder="Enter your password"
           startIcon={<LockIcon className="h-4 w-4" />}
-          type="password"
+          type={showPassword ? "text" : "password"}
           value={values.password}
         />
 

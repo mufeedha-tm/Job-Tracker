@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import type { Request, Response } from "express";
-import { UserModel } from "../models/user.model.js";
+import { UserModel, type UserDocument } from "../models/user.model.js";
 import { AppError } from "../utils/app-error.js";
 import { signToken } from "../utils/jwt.js";
 import { assertEmail, assertName, assertPasswordForLogin, assertStrongPassword } from "../utils/validators.js";
@@ -24,14 +24,20 @@ export async function register(req: Request, res: Response): Promise<void> {
   const name = assertName(req.body.name);
   const email = assertEmail(req.body.email);
   const password = assertStrongPassword(req.body.password);
-
-  const existingUser = await UserModel.findOne({ email });
-  if (existingUser) {
-    throw new AppError("An account with that email already exists.", 409);
-  }
-
   const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
-  const user = await UserModel.create({ name, email, passwordHash });
+
+  let user: UserDocument;
+
+  try {
+    user = await UserModel.create({ name, email, passwordHash });
+  } catch (error) {
+    const mongoError = error as { code?: number };
+    if (mongoError.code === 11000) {
+      throw new AppError("An account with that email already exists.", 409);
+    }
+
+    throw error;
+  }
 
   res.status(201).json(
     formatAuthResponse({

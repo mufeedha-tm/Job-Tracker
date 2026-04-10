@@ -2,7 +2,16 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/auth-layout";
 import { InputField } from "../components/form-fields";
-import { ArrowRightIcon, CheckIcon, LockIcon, MailIcon, ShieldIcon, UserIcon } from "../components/icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  EyeIcon,
+  EyeOffIcon,
+  LockIcon,
+  MailIcon,
+  ShieldIcon,
+  UserIcon
+} from "../components/icons";
 import { Toast } from "../components/toast";
 import { useAuth } from "../features/auth/auth-context";
 import {
@@ -32,6 +41,8 @@ export function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const checks = passwordChecks(values.password);
 
@@ -105,25 +116,43 @@ export function RegisterPage() {
 
         <InputField
           autoComplete="new-password"
+          endAction={
+            <button
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword((current) => !current)}
+              type="button"
+            >
+              {showPassword ? <EyeOffIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
+            </button>
+          }
           error={fieldErrors.password}
           label="Password"
           onBlur={() => validateOneField("password")}
           onChange={(event) => updateValue("password", event.target.value)}
           placeholder="Create a strong password"
           startIcon={<LockIcon className="h-4 w-4" />}
-          type="password"
+          type={showPassword ? "text" : "password"}
           value={values.password}
         />
 
         <InputField
           autoComplete="new-password"
+          endAction={
+            <button
+              aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+              onClick={() => setShowConfirmPassword((current) => !current)}
+              type="button"
+            >
+              {showConfirmPassword ? <EyeOffIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
+            </button>
+          }
           error={fieldErrors.confirmPassword}
           label="Confirm password"
           onBlur={() => validateOneField("confirmPassword")}
           onChange={(event) => updateValue("confirmPassword", event.target.value)}
           placeholder="Repeat your password"
           startIcon={<LockIcon className="h-4 w-4" />}
-          type="password"
+          type={showConfirmPassword ? "text" : "password"}
           value={values.confirmPassword}
         />
 

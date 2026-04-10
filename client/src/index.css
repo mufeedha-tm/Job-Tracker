@@ -113,6 +113,23 @@
     @apply pointer-events-none absolute top-1/2 -translate-y-1/2;
   }
 
+  .field-action {
+    @apply absolute top-1/2 -translate-y-1/2;
+  }
+
+  .field-action > button {
+    border: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+    background: color-mix(in srgb, var(--color-paper) 10%, transparent);
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full text-paper/75;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+  }
+
+  .field-action > button:hover {
+    border-color: color-mix(in srgb, var(--color-paper) 32%, transparent);
+    background: color-mix(in srgb, var(--color-paper) 16%, transparent);
+    color: color-mix(in srgb, var(--color-paper) 92%, transparent);
+  }
+
   .chip {
     border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
     background: color-mix(in srgb, var(--color-paper) 12%, transparent);

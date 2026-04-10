@@ -8,13 +8,14 @@ type FieldProps = {
   error?: string;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
+  endAction?: ReactNode;
 };
 
 export function InputField(
   props: FieldProps &
     InputHTMLAttributes<HTMLInputElement>
 ) {
-  const { label, hint, className, error, startIcon, endIcon, ...inputProps } = props;
+  const { label, hint, className, error, startIcon, endIcon, endAction, ...inputProps } = props;
 
   return (
     <label className={cn("flex flex-col gap-2", className)}>
@@ -27,12 +28,13 @@ export function InputField(
           className={cn(
             "field-shell w-full",
             startIcon ? "pl-11" : "",
-            endIcon ? "pr-11" : "",
+            endIcon || endAction ? "pr-11" : "",
             error ? "field-shell-error" : ""
           )}
           {...inputProps}
         />
         {endIcon ? <span className="field-icon right-3">{endIcon}</span> : null}
+        {endAction ? <span className="field-action right-2">{endAction}</span> : null}
       </div>
       {error ? <span className="text-xs font-medium text-danger">{error}</span> : null}
     </label>
